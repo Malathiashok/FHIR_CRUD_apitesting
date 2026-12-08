@@ -1,0 +1,367 @@
+{
+  "info": {
+    "_postman_id": "6ffb4170-ba90-47ee-a900-d4336a969df2",
+    "name": "FHIR-Search_Parameters_cases",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55907949",
+    "_collection_link": "https://go.postman.co/collection/55907949-6ffb4170-ba90-47ee-a900-d4336a969df2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "CreatePatient",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"uniqueFamily\", \"Qa\" + Date.now());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Patient created (201)\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.collectionVariables.set(\"patientId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"resourceType\": \"Patient\",\r\n  \"name\": [{ \"family\": \"{{uniqueFamily}}\", \"given\": [\"Jane\"] }],\r\n  \"gender\": \"female\",\r\n  \"birthDate\": \"1990-01-01\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/Patient",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "search finds your patient",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Body is a searchset Bundle\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.resourceType).to.eql(\"Bundle\");\r\n    pm.expect(body.type).to.eql(\"searchset\");\r\n});\r\n\r\npm.test(\"Exactly one match, and it's our patient\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.entry.length).to.eql(1);\r\n    pm.expect(body.entry[0].resource.id).to.eql(pm.collectionVariables.get(\"patientId\"));\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/Patient?family={{uniqueFamily}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient"
+          ],
+          "query": [
+            {
+              "key": "family",
+              "value": "{{uniqueFamily}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "filters combine with AND",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Body is a searchset Bundle\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.resourceType).to.eql(\"Bundle\");\r\n    pm.expect(body.type).to.eql(\"searchset\");\r\n});\r\n\r\npm.test(\"AND filter excludes our female patient (total 0)\", function () {\r\n    pm.expect(pm.response.json().total).to.eql(0);\r\n});\r\n\r\npm.test(\"No entry array\", function () {\r\n    pm.expect(pm.response.json().entry).to.be.undefined;\r\n});\r\n\r\npm.test(\"Self link shows both filters were applied\", function () {\r\n    const self = pm.response.json().link.find(l => l.relation === \"self\");\r\n    pm.expect(self.url).to.include(\"family=\" + pm.collectionVariables.get(\"uniqueFamily\"));\r\n    pm.expect(self.url).to.include(\"gender=male\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/Patient?family={{uniqueFamily}}&gender=male",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient"
+          ],
+          "query": [
+            {
+              "key": "family",
+              "value": "{{uniqueFamily}}"
+            },
+            {
+              "key": "gender",
+              "value": "male"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search by _id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Body is a searchset Bundle\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.resourceType).to.eql(\"Bundle\");\r\n    pm.expect(body.type).to.eql(\"searchset\");\r\n});\r\n\r\npm.test(\"Exactly one match\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.total).to.eql(1);\r\n    pm.expect(body.entry.length).to.eql(1);\r\n});\r\n\r\npm.test(\"The match is our patient\", function () {\r\n    const patient = pm.response.json().entry[0].resource;\r\n    pm.expect(patient.resourceType).to.eql(\"Patient\");\r\n    pm.expect(patient.id).to.eql(pm.collectionVariables.get(\"patientId\"));\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/Patient?_id={{patientId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient"
+          ],
+          "query": [
+            {
+              "key": "_id",
+              "value": "{{patientId}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Birthdate ge (on or after)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Exactly one match\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.total).to.eql(1);\r\n    pm.expect(body.entry.length).to.eql(1);\r\n});\r\n\r\npm.test(\"It is our patient, born 1990-01-01\", function () {\r\n    const patient = pm.response.json().entry[0].resource;\r\n    pm.expect(patient.id).to.eql(pm.collectionVariables.get(\"patientId\"));\r\n    pm.expect(patient.birthDate).to.eql(\"1990-01-01\");\r\n});\r\n\r\npm.test(\"Self link shows the date prefix was applied\", function () {\r\n    const self = pm.response.json().link.find(l => l.relation === \"self\");\r\n    pm.expect(self.url).to.include(\"birthdate=ge1990-01-01\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/Patient?family={{uniqueFamily}}&birthdate=ge1990-01-01",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient"
+          ],
+          "query": [
+            {
+              "key": "family",
+              "value": "{{uniqueFamily}}"
+            },
+            {
+              "key": "birthdate",
+              "value": "ge1990-01-01"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Birthdate lt (strictly before)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"No match (born on that date, not before it)\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.total).to.eql(0);\r\n    pm.expect(body.entry).to.be.undefined;\r\n});\r\n\r\npm.test(\"Self link shows the date prefix was applied\", function () {\r\n    const self = pm.response.json().link.find(l => l.relation === \"self\");\r\n    pm.expect(self.url).to.include(\"birthdate=lt1990-01-01\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/Patient?family={{uniqueFamily}}&birthdate=lt1990-01-01",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient"
+          ],
+          "query": [
+            {
+              "key": "family",
+              "value": "{{uniqueFamily}}"
+            },
+            {
+              "key": "birthdate",
+              "value": "lt1990-01-01"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "no match is still 200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200, not 404\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Body is a Bundle of type searchset\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.resourceType).to.eql(\"Bundle\");\r\n    pm.expect(body.type).to.eql(\"searchset\");\r\n});\r\n\r\npm.test(\"Total is 0\", function () {\r\n    pm.expect(pm.response.json().total).to.eql(0);\r\n});\r\n\r\npm.test(\"No entry array (nothing matched)\", function () {\r\n    pm.expect(pm.response.json().entry).to.be.undefined;\r\n});\r\n\r\npm.test(\"Self link echoes the search we sent\", function () {\r\n    const self = pm.response.json().link.find(l => l.relation === \"self\");\r\n    pm.expect(self.url).to.include(\"family=zzzNoSuchName999\");\r\n});\r\n\r\npm.test(\"Not an OperationOutcome (this is not an error)\", function () {\r\n    pm.expect(pm.response.json().resourceType).to.not.eql(\"OperationOutcome\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/Patient?family=zzzNoSuchName999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient"
+          ],
+          "query": [
+            {
+              "key": "family",
+              "value": "zzzNoSuchName999"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "_summary=count",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Only a count comes back\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body.total).to.eql(1);\r\n    pm.expect(body.entry).to.be.undefined;\r\n});\r\n\r\npm.test(\"Response is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/Patient?family={{uniqueFamily}}&_summary=count",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient"
+          ],
+          "query": [
+            {
+              "key": "family",
+              "value": "{{uniqueFamily}}"
+            },
+            {
+              "key": "_summary",
+              "value": "count"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "_count limits page size",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"No more than 2 results per page\", function () {\r\n    pm.expect(pm.response.json().entry.length).to.be.at.most(2);\r\n});\r\n\r\npm.test(\"A 'next' link exists for more pages\", function () {\r\n    const rels = pm.response.json().link.map(l => l.relation);\r\n    pm.expect(rels).to.include(\"next\");\r\n});\r\npm.test(\"Response is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/Patient?gender=female&_count=2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient"
+          ],
+          "query": [
+            {
+              "key": "gender",
+              "value": "female"
+            },
+            {
+              "key": "_count",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "uniqueFamily",
+      "value": ""
+    },
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "patientId",
+      "value": ""
+    },
+    {
+      "key": "versionId",
+      "value": ""
+    }
+  ]
+}

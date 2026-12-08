@@ -1,0 +1,277 @@
+{
+  "info": {
+    "_postman_id": "96cc50d7-c6c9-4b5c-bdcf-38cb1b139ba7",
+    "name": "FHIR CRUD - HAPI Sandbox",
+    "description": "Create -> Read -> Update -> Delete a Patient against the public HAPI FHIR R4 test server.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55907949",
+    "_collection_link": "https://go.postman.co/collection/55907949-96cc50d7-c6c9-4b5c-bdcf-38cb1b139ba7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Create Patient",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"uniqueFamily\", \"Doe\" + Date.now());",
+              "pm.collectionVariables.set(\"patientId\", \"\");",
+              "pm.collectionVariables.set(\"versionId\", \"\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Response is valid JSON with resourceType Patient\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.resourceType).to.eql(\"Patient\");",
+              "});",
+              "",
+              "pm.test(\"Server assigned an id\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.id).to.exist;",
+              "    pm.collectionVariables.set(\"patientId\", jsonData.id);",
+              "    pm.collectionVariables.set(\"versionId\", jsonData.meta.versionId);",
+              "});",
+              "",
+              "pm.test(\"Location header points to the new resource\", function () {",
+              "    pm.response.to.have.header(\"Location\");",
+              "});",
+              "",
+              "if (pm.response.code !== 201) {",
+              "    console.log(pm.response.text());",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/fhir+json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resourceType\": \"Patient\",\n  \"name\": [\n    { \"use\": \"official\", \"family\": \"{{uniqueFamily}}\", \"given\": [\"Jane\"] }\n  ],\n  \"gender\": \"male\",\n  \"birthDate\": \"1990-01-01\",\n  \"telecom\": [\n    { \"system\": \"phone\", \"value\": \"555-0100\", \"use\": \"mobile\" }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/Patient",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Read Patient",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Returned id matches requested id\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.id).to.eql(pm.collectionVariables.get(\"patientId\"));",
+              "});",
+              "",
+              "pm.test(\"Patient has expected name\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.name[0].family).to.eql(pm.collectionVariables.get(\"uniqueFamily\"));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/fhir+json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/Patient/{{patientId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient",
+            "{{patientId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Update Patient (gender)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Gender field was updated\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.gender).to.eql(\"female\");",
+              "});",
+              "",
+              "pm.test(\"Version id was incremented\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    const oldVersion = parseInt(pm.collectionVariables.get(\"versionId\"));",
+              "    const newVersion = parseInt(jsonData.meta.versionId);",
+              "    pm.expect(newVersion).to.be.above(oldVersion);",
+              "    pm.collectionVariables.set(\"versionId\", jsonData.meta.versionId);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/fhir+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/fhir+json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resourceType\": \"Patient\",\n  \"id\": \"{{patientId}}\",\n  \"name\": [\n    { \"use\": \"official\", \"family\": \"{{uniqueFamily}}\", \"given\": [\"Jane\"] }\n  ],\n  \"gender\": \"female\",\n  \"birthDate\": \"1990-01-01\",\n  \"telecom\": [\n    { \"system\": \"phone\", \"value\": \"555-0100\", \"use\": \"mobile\" }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/Patient/{{patientId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient",
+            "{{patientId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Delete Patient",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 or 204\", function () {\n    pm.expect(pm.response.code).to.be.oneOf([200, 204]);\n});\npm.test(\"Response is an OperationOutcome\", function () {\n    const body = pm.response.json();\n    pm.expect(body.resourceType).to.eql(\"OperationOutcome\");\n});\n\npm.test(\"Severity is information, not error\", function () {\n    const body = pm.response.json();\n    pm.expect(body.issue[0].severity).to.eql(\"information\");\n});\n\npm.test(\"Message mentions successful delete\", function () {\n    const body = pm.response.json();\n    pm.expect(body.issue[0].diagnostics).to.include(\"Successfully deleted\");\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/fhir+json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/Patient/{{patientId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient",
+            "{{patientId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Verify Deletion (expect 410 Gone)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 410 Gone\", function () {",
+              "    pm.response.to.have.status(410);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/fhir+json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/Patient/{{patientId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Patient",
+            "{{patientId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://hapi.fhir.org/baseR4"
+    },
+    {
+      "key": "patientId",
+      "value": ""
+    },
+    {
+      "key": "versionId",
+      "value": ""
+    },
+    {
+      "key": "uniqueFamily",
+      "value": ""
+    }
+  ]
+}

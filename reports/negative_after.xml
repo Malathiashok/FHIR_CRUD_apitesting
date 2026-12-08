@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="FHIR-Negative_cases_after_fix" tests="16" time="3.060">
+  <testsuite name="invalid_JSON_format_error" id="277afb06-940c-47e4-bd56-d5e6bf87b10a" timestamp="2026-12-08T07:32:58.680Z" tests="6" failures="0" errors="0" time="0.458">
+    <testcase name="Status code is 400 Bad Request" time="0.458" classname="InvalidJsonFormatError"/>
+    <testcase name="Response is not a 5xx server error" time="0.458" classname="InvalidJsonFormatError"/>
+    <testcase name="Content-Type is FHIR JSON" time="0.458" classname="InvalidJsonFormatError"/>
+    <testcase name="Body is an OperationOutcome" time="0.458" classname="InvalidJsonFormatError"/>
+    <testcase name="Severity is error or fatal" time="0.458" classname="InvalidJsonFormatError"/>
+    <testcase name="Message mentions a parsing problem" time="0.458" classname="InvalidJsonFormatError"/>
+  </testsuite>
+  <testsuite name="2. Read not exists patient" id="660015a0-1095-40c5-bbe9-b66ca64f0224" timestamp="2026-12-08T07:32:58.680Z" tests="3" failures="0" errors="0" time="0.152">
+    <testcase name="Status code is 404" time="0.152" classname="2ReadNotExistsPatient"/>
+    <testcase name="Body is an OperationOutcome" time="0.152" classname="2ReadNotExistsPatient"/>
+    <testcase name="Severity is error" time="0.152" classname="2ReadNotExistsPatient"/>
+  </testsuite>
+  <testsuite name="Update with mismatch ID" id="df9bf2ce-6c1b-4817-b93a-49351817d4c5" timestamp="2026-12-08T07:32:58.680Z" tests="2" failures="0" errors="0" time="0.147">
+    <testcase name="Status code is 400" time="0.147" classname="UpdateWithMismatchId"/>
+    <testcase name="Error message mentions the id" time="0.147" classname="UpdateWithMismatchId"/>
+  </testsuite>
+  <testsuite name="Create wrong resource type" id="1bbb9c4e-5a4b-43fd-87ba-4ba2b97bb75b" timestamp="2026-12-08T07:32:58.680Z" tests="7" failures="0" errors="0" time="0.147">
+    <testcase name="Status code is 400 Bad Request" time="0.147" classname="CreateWrongResourceType"/>
+    <testcase name="Body is an OperationOutcome" time="0.147" classname="CreateWrongResourceType"/>
+    <testcase name="Severity is error" time="0.147" classname="CreateWrongResourceType"/>
+    <testcase name="Issue code is processing" time="0.147" classname="CreateWrongResourceType"/>
+    <testcase name="Diagnostics says the resource type is incorrect" time="0.147" classname="CreateWrongResourceType"/>
+    <testcase name="Diagnostics names both the expected and found types" time="0.147" classname="CreateWrongResourceType"/>
+    <testcase name="No resource was created" time="0.147" classname="CreateWrongResourceType"/>
+  </testsuite>
+  <testsuite name="Create Patient to work with PUT cases" id="2fd96499-576f-48b0-bc05-fb0635f81cc0" timestamp="2026-12-08T07:32:58.680Z" tests="4" failures="0" errors="0" time="0.175">
+    <testcase name="Status code is 201 Created" time="0.175" classname="CreatePatientToWorkWithPutCases"/>
+    <testcase name="Response is valid JSON with resourceType Patient" time="0.175" classname="CreatePatientToWorkWithPutCases"/>
+    <testcase name="Server assigned an id" time="0.175" classname="CreatePatientToWorkWithPutCases"/>
+    <testcase name="Location header points to the new resource" time="0.175" classname="CreatePatientToWorkWithPutCases"/>
+  </testsuite>
+  <testsuite name="invalid_gender" id="952e2576-52f0-4594-952c-ab5345acce43" timestamp="2026-12-08T07:32:58.680Z" tests="3" failures="0" errors="0" time="0.145">
+    <testcase name="Status code is 400 Bad Request" time="0.145" classname="InvalidGender"/>
+    <testcase name="Response is valid JSON with resourceType OperationOutcome" time="0.145" classname="InvalidGender"/>
+    <testcase name="Body is an OperationOutcome with severity error" time="0.145" classname="InvalidGender"/>
+  </testsuite>
+  <testsuite name="empty_birthdate" id="5fa5519c-3e9c-42ac-a03c-5912661ae084" timestamp="2026-12-08T07:32:58.680Z" tests="3" failures="0" errors="0" time="0.151">
+    <testcase name="Status code is 400 Bad Request" time="0.151" classname="EmptyBirthdate"/>
+    <testcase name="Response is valid JSON with resourceType OperationOutcome" time="0.151" classname="EmptyBirthdate"/>
+    <testcase name="Body is an OperationOutcome with severity error" time="0.151" classname="EmptyBirthdate"/>
+  </testsuite>
+  <testsuite name="Empty_resouce_type" id="f3c8c12f-3efb-43d8-b651-fd57e65bc10e" timestamp="2026-12-08T07:32:58.680Z" tests="3" failures="0" errors="0" time="0.143">
+    <testcase name="Status code is 400 for invalid input" time="0.143" classname="EmptyResouceType"/>
+    <testcase name="Response is valid JSON with resourceType OperationOutcome" time="0.143" classname="EmptyResouceType"/>
+    <testcase name="Body is an OperationOutcome with severity error" time="0.143" classname="EmptyResouceType"/>
+  </testsuite>
+  <testsuite name="FHIR_empty_body_payload" id="4faa97af-aa21-460f-9476-221ed97364e4" timestamp="2026-12-08T07:32:58.680Z" tests="2" failures="0" errors="0" time="0.152">
+    <testcase name="Status is 400" time="0.152" classname="FhirEmptyBodyPayload"/>
+    <testcase name="Body is an OperationOutcome with severity error" time="0.152" classname="FhirEmptyBodyPayload"/>
+  </testsuite>
+  <testsuite name="typo_in_resource_type" id="f82729bd-598f-4900-a94d-7f5cb582e8a4" timestamp="2026-12-08T07:32:58.680Z" tests="5" failures="0" errors="0" time="0.152">
+    <testcase name="Server did not crash (not 5xx)" time="0.152" classname="TypoInResourceType"/>
+    <testcase name="Status is 400 or 404" time="0.152" classname="TypoInResourceType"/>
+    <testcase name="Body is an OperationOutcome" time="0.152" classname="TypoInResourceType"/>
+    <testcase name="Severity is error" time="0.152" classname="TypoInResourceType"/>
+    <testcase name="Message mentions the misspelled type" time="0.152" classname="TypoInResourceType"/>
+  </testsuite>
+  <testsuite name="Unknown_search_parameter" id="f27bfb74-1b19-4d70-90d1-a199a0430edc" timestamp="2026-12-08T07:32:58.680Z" tests="4" failures="0" errors="0" time="0.149">
+    <testcase name="Server did not crash (not 5xx)" time="0.149" classname="UnknownSearchParameter"/>
+    <testcase name="Unknown parameter is rejected with 400" time="0.149" classname="UnknownSearchParameter"/>
+    <testcase name="Body is an OperationOutcome with severity error" time="0.149" classname="UnknownSearchParameter"/>
+    <testcase name="Message names the bad parameter" time="0.149" classname="UnknownSearchParameter"/>
+  </testsuite>
+  <testsuite name="Id that’s too long" id="e83770ad-6908-480a-90e8-43e49f18c590" timestamp="2026-12-08T07:32:58.680Z" tests="5" failures="0" errors="0" time="0.460">
+    <testcase name="Id length is really 70 (test setup is correct)" time="0.460" classname="IdThatsTooLong"/>
+    <testcase name="Server did not crash (not 5xx)" time="0.460" classname="IdThatsTooLong"/>
+    <testcase name="Status is 400 or 404" time="0.460" classname="IdThatsTooLong"/>
+    <testcase name="Body is an OperationOutcome" time="0.460" classname="IdThatsTooLong"/>
+    <testcase name="Severity is error" time="0.460" classname="IdThatsTooLong"/>
+  </testsuite>
+  <testsuite name="create a patient to work with delete cases" id="7e92f6f4-9eee-4488-9aa2-848a05975391" timestamp="2026-12-08T07:32:58.680Z" tests="1" failures="0" errors="0" time="0.170">
+    <testcase name="Setup: patient created (201)" time="0.170" classname="CreateAPatientToWorkWithDeleteCases"/>
+  </testsuite>
+  <testsuite name="first_delete" id="1c09ff79-8a85-4e2a-872a-7e2a19f38250" timestamp="2026-12-08T07:32:58.680Z" tests="2" failures="0" errors="0" time="0.150">
+    <testcase name="First delete succeeds (200 or 204)" time="0.150" classname="FirstDelete"/>
+    <testcase name="Patient is now gone (410)" time="0.150" classname="FirstDelete"/>
+  </testsuite>
+  <testsuite name="Delete same Patient twice" id="1cb546e8-aefa-4454-8f18-e319b85f72af" timestamp="2026-12-08T07:32:58.680Z" tests="8" failures="0" errors="0" time="0.150">
+    <testcase name="Status is 200" time="0.150" classname="DeleteSamePatientTwice"/>
+    <testcase name="Body is an OperationOutcome" time="0.150" classname="DeleteSamePatientTwice"/>
+    <testcase name="Severity is information, not error" time="0.150" classname="DeleteSamePatientTwice"/>
+    <testcase name="Issue code is informational" time="0.150" classname="DeleteSamePatientTwice"/>
+    <testcase name="Message says it was already deleted" time="0.150" classname="DeleteSamePatientTwice"/>
+    <testcase name="Message refers to our patient id" time="0.150" classname="DeleteSamePatientTwice"/>
+    <testcase name="HAPI storage code is SUCCESSFUL_DELETE_ALREADY_DELETED (HAPI-specific)" time="0.150" classname="DeleteSamePatientTwice"/>
+    <testcase name="No new resource or Location header" time="0.150" classname="DeleteSamePatientTwice"/>
+  </testsuite>
+  <testsuite name="PUT to a deleted patient" id="8d83504b-7381-4f2a-b7c6-abde1344c659" timestamp="2026-12-08T07:32:58.680Z" tests="3" failures="0" errors="0" time="0.159">
+    <testcase name="Server did not crash (not 5xx)" time="0.159" classname="PutToADeletedPatient"/>
+    <testcase name="Status is 200/201 (resurrected) or 409/410 (rejected)" time="0.159" classname="PutToADeletedPatient"/>
+    <testcase name="Resurrected patient has a new version number" time="0.159" classname="PutToADeletedPatient"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="FHIR-Search_Parameters_cases" tests="9" time="2.158">
+  <testsuite name="CreatePatient" id="3c8a4318-aa21-444d-8ca3-dc3d1052af29" timestamp="2026-12-08T07:28:03.004Z" tests="1" failures="0" errors="0" time="0.487">
+    <testcase name="Patient created (201)" time="0.487" classname="CreatePatient"/>
+  </testsuite>
+  <testsuite name="search finds your patient" id="94d2b559-37cf-4495-8673-bb321e27a0aa" timestamp="2026-12-08T07:28:03.004Z" tests="3" failures="0" errors="0" time="0.169">
+    <testcase name="Status is 200" time="0.169" classname="SearchFindsYourPatient"/>
+    <testcase name="Body is a searchset Bundle" time="0.169" classname="SearchFindsYourPatient"/>
+    <testcase name="Exactly one match, and it's our patient" time="0.169" classname="SearchFindsYourPatient"/>
+  </testsuite>
+  <testsuite name="filters combine with AND" id="ad0d5c32-9e9b-4b5a-9045-2731a07d9830" timestamp="2026-12-08T07:28:03.004Z" tests="5" failures="0" errors="0" time="0.156">
+    <testcase name="Status is 200" time="0.156" classname="FiltersCombineWithAnd"/>
+    <testcase name="Body is a searchset Bundle" time="0.156" classname="FiltersCombineWithAnd"/>
+    <testcase name="AND filter excludes our female patient (total 0)" time="0.156" classname="FiltersCombineWithAnd"/>
+    <testcase name="No entry array" time="0.156" classname="FiltersCombineWithAnd"/>
+    <testcase name="Self link shows both filters were applied" time="0.156" classname="FiltersCombineWithAnd"/>
+  </testsuite>
+  <testsuite name="Search by _id" id="add7cc1c-e143-4e0d-b3ec-38cdb3d4973b" timestamp="2026-12-08T07:28:03.004Z" tests="4" failures="0" errors="0" time="0.476">
+    <testcase name="Status is 200" time="0.476" classname="SearchById"/>
+    <testcase name="Body is a searchset Bundle" time="0.476" classname="SearchById"/>
+    <testcase name="Exactly one match" time="0.476" classname="SearchById"/>
+    <testcase name="The match is our patient" time="0.476" classname="SearchById"/>
+  </testsuite>
+  <testsuite name="Birthdate ge (on or after)" id="5dc174e4-42b9-4976-b471-93718989f8ba" timestamp="2026-12-08T07:28:03.004Z" tests="4" failures="0" errors="0" time="0.157">
+    <testcase name="Status is 200" time="0.157" classname="BirthdateGeOnOrAfter"/>
+    <testcase name="Exactly one match" time="0.157" classname="BirthdateGeOnOrAfter"/>
+    <testcase name="It is our patient, born 1990-01-01" time="0.157" classname="BirthdateGeOnOrAfter"/>
+    <testcase name="Self link shows the date prefix was applied" time="0.157" classname="BirthdateGeOnOrAfter"/>
+  </testsuite>
+  <testsuite name="Birthdate lt (strictly before)" id="2b1b48bc-a76c-4eea-9fcc-86bf51fa7cc5" timestamp="2026-12-08T07:28:03.004Z" tests="3" failures="0" errors="0" time="0.257">
+    <testcase name="Status is 200" time="0.257" classname="BirthdateLtStrictlyBefore"/>
+    <testcase name="No match (born on that date, not before it)" time="0.257" classname="BirthdateLtStrictlyBefore"/>
+    <testcase name="Self link shows the date prefix was applied" time="0.257" classname="BirthdateLtStrictlyBefore"/>
+  </testsuite>
+  <testsuite name="no match is still 200" id="33b31e5f-6ce7-4a14-ba33-ce645dc0df78" timestamp="2026-12-08T07:28:03.004Z" tests="6" failures="0" errors="0" time="0.153">
+    <testcase name="Status is 200, not 404" time="0.153" classname="NoMatchIsStill200"/>
+    <testcase name="Body is a Bundle of type searchset" time="0.153" classname="NoMatchIsStill200"/>
+    <testcase name="Total is 0" time="0.153" classname="NoMatchIsStill200"/>
+    <testcase name="No entry array (nothing matched)" time="0.153" classname="NoMatchIsStill200"/>
+    <testcase name="Self link echoes the search we sent" time="0.153" classname="NoMatchIsStill200"/>
+    <testcase name="Not an OperationOutcome (this is not an error)" time="0.153" classname="NoMatchIsStill200"/>
+  </testsuite>
+  <testsuite name="_summary=count" id="be5818e4-fd05-49e4-8832-ce38d3573738" timestamp="2026-12-08T07:28:03.004Z" tests="2" failures="0" errors="0" time="0.155">
+    <testcase name="Only a count comes back" time="0.155" classname="SummaryCount"/>
+    <testcase name="Response is 200" time="0.155" classname="SummaryCount"/>
+  </testsuite>
+  <testsuite name="_count limits page size" id="9ff21548-75bc-4a6a-bce0-916bf81fab62" timestamp="2026-12-08T07:28:03.004Z" tests="3" failures="0" errors="0" time="0.148">
+    <testcase name="No more than 2 results per page" time="0.148" classname="CountLimitsPageSize"/>
+    <testcase name="A 'next' link exists for more pages" time="0.148" classname="CountLimitsPageSize"/>
+    <testcase name="Response is 200" time="0.148" classname="CountLimitsPageSize"/>
+  </testsuite>
+</testsuites>

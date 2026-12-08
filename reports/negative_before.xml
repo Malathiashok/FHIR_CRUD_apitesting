@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="FHIR-Negative_cases_before_fix" tests="16" time="2.852">
+  <testsuite name="invalid_JSON_format_error" id="9ea321c5-fd8b-461a-a8de-6599a29ca1b0" timestamp="2026-12-08T07:31:29.263Z" tests="6" failures="0" errors="0" time="0.482">
+    <testcase name="Status code is 400 Bad Request" time="0.482" classname="InvalidJsonFormatError"/>
+    <testcase name="Response is not a 5xx server error" time="0.482" classname="InvalidJsonFormatError"/>
+    <testcase name="Content-Type is FHIR JSON" time="0.482" classname="InvalidJsonFormatError"/>
+    <testcase name="Body is an OperationOutcome" time="0.482" classname="InvalidJsonFormatError"/>
+    <testcase name="Severity is error or fatal" time="0.482" classname="InvalidJsonFormatError"/>
+    <testcase name="Message mentions a parsing problem" time="0.482" classname="InvalidJsonFormatError"/>
+  </testsuite>
+  <testsuite name="2. Read not exists patient" id="645bdf0e-dfe3-4864-b4ea-a1b80d69cf76" timestamp="2026-12-08T07:31:29.263Z" tests="3" failures="0" errors="0" time="0.156">
+    <testcase name="Status code is 404" time="0.156" classname="2ReadNotExistsPatient"/>
+    <testcase name="Body is an OperationOutcome" time="0.156" classname="2ReadNotExistsPatient"/>
+    <testcase name="Severity is error" time="0.156" classname="2ReadNotExistsPatient"/>
+  </testsuite>
+  <testsuite name="Update with mismatch ID" id="c516ab84-7fcf-47c5-ac83-682cc1418ccf" timestamp="2026-12-08T07:31:29.263Z" tests="2" failures="0" errors="0" time="0.153">
+    <testcase name="Status code is 400" time="0.153" classname="UpdateWithMismatchId"/>
+    <testcase name="Error message mentions the id" time="0.153" classname="UpdateWithMismatchId"/>
+  </testsuite>
+  <testsuite name="Create wrong resource type" id="dfa3ac94-98f4-47fe-80c3-e916772f4873" timestamp="2026-12-08T07:31:29.263Z" tests="7" failures="0" errors="0" time="0.155">
+    <testcase name="Status code is 400 Bad Request" time="0.155" classname="CreateWrongResourceType"/>
+    <testcase name="Body is an OperationOutcome" time="0.155" classname="CreateWrongResourceType"/>
+    <testcase name="Severity is error" time="0.155" classname="CreateWrongResourceType"/>
+    <testcase name="Issue code is processing" time="0.155" classname="CreateWrongResourceType"/>
+    <testcase name="Diagnostics says the resource type is incorrect" time="0.155" classname="CreateWrongResourceType"/>
+    <testcase name="Diagnostics names both the expected and found types" time="0.155" classname="CreateWrongResourceType"/>
+    <testcase name="No resource was created" time="0.155" classname="CreateWrongResourceType"/>
+  </testsuite>
+  <testsuite name="Create Patient to work with PUT cases" id="55112c9c-75a7-4f81-a4a1-f5c0467e5266" timestamp="2026-12-08T07:31:29.263Z" tests="4" failures="4" errors="0" time="0.169">
+    <testcase name="Status code is 201 Created" time="0.169" classname="CreatePatientToWorkWithPutCases">
+      <failure type="AssertionFailure" message="expected response to have status code 201 but got 412">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: Create Patient to work with PUT cases.]]>
+        <![CDATA[Test description: Status code is 201 Created.]]>
+        <![CDATA[Error message: expected response to have status code 201 but got 412.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 201 but got 412
+   at Object.eval sandbox-script.js:1:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="Response is valid JSON with resourceType Patient" time="0.169" classname="CreatePatientToWorkWithPutCases">
+      <failure type="AssertionFailure" message="expected 'OperationOutcome' to deeply equal 'Patient'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: Create Patient to work with PUT cases.]]>
+        <![CDATA[Test description: Response is valid JSON with resourceType Patient.]]>
+        <![CDATA[Error message: expected 'OperationOutcome' to deeply equal 'Patient'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'OperationOutcome' to deeply equal 'Patient'
+   at Object.eval sandbox-script.js:2:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="Server assigned an id" time="0.169" classname="CreatePatientToWorkWithPutCases">
+      <failure type="AssertionFailure" message="expected undefined to exist">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: Create Patient to work with PUT cases.]]>
+        <![CDATA[Test description: Server assigned an id.]]>
+        <![CDATA[Error message: expected undefined to exist.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to exist
+   at Object.eval sandbox-script.js:3:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="Location header points to the new resource" time="0.169" classname="CreatePatientToWorkWithPutCases">
+      <failure type="AssertionFailure" message="expected response to have header with key 'Location'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: Create Patient to work with PUT cases.]]>
+        <![CDATA[Test description: Location header points to the new resource.]]>
+        <![CDATA[Error message: expected response to have header with key 'Location'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have header with key 'Location'
+   at Object.eval sandbox-script.js:4:5).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="PUT to a deleted patient" id="7880e41d-6e25-415a-b8e4-bb5a7d32a79b" timestamp="2026-12-08T07:31:29.263Z" tests="2" failures="1" errors="0" time="0.169">
+    <testcase name="Server did not crash (not 5xx)" time="0.169" classname="PutToADeletedPatient"/>
+    <testcase name="Status is 200/201 (resurrected) or 409/410 (rejected)" time="0.169" classname="PutToADeletedPatient">
+      <failure type="AssertionFailure" message="expected 412 to be one of [ 200, 201, 409, 410 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: PUT to a deleted patient.]]>
+        <![CDATA[Test description: Status is 200/201 (resurrected) or 409/410 (rejected).]]>
+        <![CDATA[Error message: expected 412 to be one of [ 200, 201, 409, 410 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected 412 to be one of [ 200, 201, 409, 410 ]
+   at Object.eval sandbox-script.js:2:6).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="invalid_gender" id="8e1153fb-3f19-4bf7-af24-4de7b8ad74c4" timestamp="2026-12-08T07:31:29.263Z" tests="3" failures="0" errors="0" time="0.153">
+    <testcase name="Status code is 400 Bad Request" time="0.153" classname="InvalidGender"/>
+    <testcase name="Response is valid JSON with resourceType OperationOutcome" time="0.153" classname="InvalidGender"/>
+    <testcase name="Body is an OperationOutcome with severity error" time="0.153" classname="InvalidGender"/>
+  </testsuite>
+  <testsuite name="empty_birthdate" id="6658569f-73b9-4730-9fcd-1e9eeb56dccc" timestamp="2026-12-08T07:31:29.263Z" tests="3" failures="1" errors="0" time="0.154">
+    <testcase name="Status code is 201 Created" time="0.154" classname="EmptyBirthdate">
+      <failure type="AssertionFailure" message="expected response to have status code 201 but got 400">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: empty_birthdate.]]>
+        <![CDATA[Test description: Status code is 201 Created.]]>
+        <![CDATA[Error message: expected response to have status code 201 but got 400.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 201 but got 400
+   at Object.eval sandbox-script.js:1:8).]]>
+      </failure>
+    </testcase>
+    <testcase name="Response is valid JSON with resourceType OperationOutcome" time="0.154" classname="EmptyBirthdate"/>
+    <testcase name="Body is an OperationOutcome with severity error" time="0.154" classname="EmptyBirthdate"/>
+  </testsuite>
+  <testsuite name="Empty_resouce_type" id="50cff3df-7a68-46e6-ad71-0634cc22d689" timestamp="2026-12-08T07:31:29.263Z" tests="3" failures="0" errors="0" time="0.154">
+    <testcase name="Status code is 400 for invalid input" time="0.154" classname="EmptyResouceType"/>
+    <testcase name="Response is valid JSON with resourceType OperationOutcome" time="0.154" classname="EmptyResouceType"/>
+    <testcase name="Body is an OperationOutcome with severity error" time="0.154" classname="EmptyResouceType"/>
+  </testsuite>
+  <testsuite name="FHIR_empty_body_payload" id="c1b4d60e-f009-41d0-a669-2f4929e53ec2" timestamp="2026-12-08T07:31:29.263Z" tests="2" failures="0" errors="0" time="0.155">
+    <testcase name="Status is 400" time="0.155" classname="FhirEmptyBodyPayload"/>
+    <testcase name="Body is an OperationOutcome with severity error" time="0.155" classname="FhirEmptyBodyPayload"/>
+  </testsuite>
+  <testsuite name="typo_in_resource_type" id="36452796-947e-418c-82ee-03ea3a42b212" timestamp="2026-12-08T07:31:29.263Z" tests="5" failures="0" errors="0" time="0.157">
+    <testcase name="Server did not crash (not 5xx)" time="0.157" classname="TypoInResourceType"/>
+    <testcase name="Status is 400 or 404" time="0.157" classname="TypoInResourceType"/>
+    <testcase name="Body is an OperationOutcome" time="0.157" classname="TypoInResourceType"/>
+    <testcase name="Severity is error" time="0.157" classname="TypoInResourceType"/>
+    <testcase name="Message mentions the misspelled type" time="0.157" classname="TypoInResourceType"/>
+  </testsuite>
+  <testsuite name="Unknown_search_parameter" id="e5ede656-d817-4bfd-83e8-47f487610a61" timestamp="2026-12-08T07:31:29.263Z" tests="4" failures="0" errors="0" time="0.153">
+    <testcase name="Server did not crash (not 5xx)" time="0.153" classname="UnknownSearchParameter"/>
+    <testcase name="Unknown parameter is rejected with 400" time="0.153" classname="UnknownSearchParameter"/>
+    <testcase name="Body is an OperationOutcome with severity error" time="0.153" classname="UnknownSearchParameter"/>
+    <testcase name="Message names the bad parameter" time="0.153" classname="UnknownSearchParameter"/>
+  </testsuite>
+  <testsuite name="Id that’s too long" id="db2baaba-b16f-42da-8562-d9ebaced3877" timestamp="2026-12-08T07:31:29.263Z" tests="5" failures="0" errors="0" time="0.153">
+    <testcase name="Id length is really 70 (test setup is correct)" time="0.153" classname="IdThatsTooLong"/>
+    <testcase name="Server did not crash (not 5xx)" time="0.153" classname="IdThatsTooLong"/>
+    <testcase name="Status is 400 or 404" time="0.153" classname="IdThatsTooLong"/>
+    <testcase name="Body is an OperationOutcome" time="0.153" classname="IdThatsTooLong"/>
+    <testcase name="Severity is error" time="0.153" classname="IdThatsTooLong"/>
+  </testsuite>
+  <testsuite name="Delete same Patient twice" id="1cc2b013-dab6-4fee-bd05-0a5010988802" timestamp="2026-12-08T07:31:29.263Z" tests="8" failures="5" errors="0" time="0.154">
+    <testcase name="Status is 200" time="0.154" classname="DeleteSamePatientTwice">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 400">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: Delete same Patient twice.]]>
+        <![CDATA[Test description: Status is 200.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 400.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 400
+   at Object.eval sandbox-script.js:1:14).]]>
+      </failure>
+    </testcase>
+    <testcase name="Body is an OperationOutcome" time="0.154" classname="DeleteSamePatientTwice"/>
+    <testcase name="Severity is information, not error" time="0.154" classname="DeleteSamePatientTwice">
+      <failure type="AssertionFailure" message="expected 'error' to deeply equal 'information'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: Delete same Patient twice.]]>
+        <![CDATA[Test description: Severity is information, not error.]]>
+        <![CDATA[Error message: expected 'error' to deeply equal 'information'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'error' to deeply equal 'information'
+   at Object.eval sandbox-script.js:3:14).]]>
+      </failure>
+    </testcase>
+    <testcase name="Issue code is informational" time="0.154" classname="DeleteSamePatientTwice">
+      <failure type="AssertionFailure" message="expected 'processing' to deeply equal 'informational'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: Delete same Patient twice.]]>
+        <![CDATA[Test description: Issue code is informational.]]>
+        <![CDATA[Error message: expected 'processing' to deeply equal 'informational'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'processing' to deeply equal 'informational'
+   at Object.eval sandbox-script.js:4:14).]]>
+      </failure>
+    </testcase>
+    <testcase name="Message says it was already deleted" time="0.154" classname="DeleteSamePatientTwice">
+      <failure type="AssertionFailure" message="expected 'HAPI-0967: Can not perform delete, no…' to include 'already deleted'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: Delete same Patient twice.]]>
+        <![CDATA[Test description: Message says it was already deleted.]]>
+        <![CDATA[Error message: expected 'HAPI-0967: Can not perform delete, no…' to include 'already deleted'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'HAPI-0967: Can not perform delete, no…' to include 'already deleted'
+   at Object.eval sandbox-script.js:5:14).]]>
+      </failure>
+    </testcase>
+    <testcase name="Message refers to our patient id" time="0.154" classname="DeleteSamePatientTwice"/>
+    <testcase name="HAPI storage code is SUCCESSFUL_DELETE_ALREADY_DELETED (HAPI-specific)" time="0.154" classname="DeleteSamePatientTwice">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'coding')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: Delete same Patient twice.]]>
+        <![CDATA[Test description: HAPI storage code is SUCCESSFUL_DELETE_ALREADY_DELETED (HAPI-specific).]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'coding').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'coding')
+   at Object.eval sandbox-script.js:7:14).]]>
+      </failure>
+    </testcase>
+    <testcase name="No new resource or Location header" time="0.154" classname="DeleteSamePatientTwice"/>
+  </testsuite>
+  <testsuite name="first_delete" id="7877ce61-411e-42df-845a-dad9010c65ad" timestamp="2026-12-08T07:31:29.263Z" tests="2" failures="2" errors="0" time="0.165">
+    <testcase name="First delete succeeds (200 or 204)" time="0.165" classname="FirstDelete">
+      <failure type="AssertionFailure" message="expected 400 to be one of [ 200, 204 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: first_delete.]]>
+        <![CDATA[Test description: First delete succeeds (200 or 204).]]>
+        <![CDATA[Error message: expected 400 to be one of [ 200, 204 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected 400 to be one of [ 200, 204 ]
+   at Object.eval sandbox-script.js:1:15).]]>
+      </failure>
+    </testcase>
+    <testcase name="Patient is now gone (410)" time="0.165" classname="FirstDelete">
+      <failure type="AssertionFailure" message="expected 200 to deeply equal 410">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: first_delete.]]>
+        <![CDATA[Test description: Patient is now gone (410).]]>
+        <![CDATA[Error message: expected 200 to deeply equal 410.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 200 to deeply equal 410
+   at Object.eval sandbox-script.js:2:15).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="create a patient to work with delete cases" id="579bbc16-953b-4815-91a0-048fd7b207b3" timestamp="2026-12-08T07:31:29.263Z" tests="1" failures="1" errors="0" time="0.170">
+    <testcase name="Setup: patient created (201)" time="0.170" classname="CreateAPatientToWorkWithDeleteCases">
+      <failure type="AssertionFailure" message="expected response to have status code 201 but got 412">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: eb49da50-36ca-42e5-9789-8ba59e06705c.]]>
+        <![CDATA[Collection name: FHIR-Negative_cases_before_fix.]]>
+        <![CDATA[Request name: create a patient to work with delete cases.]]>
+        <![CDATA[Test description: Setup: patient created (201).]]>
+        <![CDATA[Error message: expected response to have status code 201 but got 412.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 201 but got 412
+   at Object.eval sandbox-script.js:1:16).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>
