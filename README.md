@@ -26,6 +26,6 @@ Defects are tracked in GitHub Issues (BUG-001 to BUG-004):
 - BUG-001: PUT test was sent as POST
 - BUG-002: delete tests used the wrong variable and ran in the wrong order
 - BUG-003: negative tests asserted 201 where the server correctly returns 400
-- BUG-004: create requests returned 412 because test data was not unique
+
 
 Each bug was reproduced in the "before" run and verified in the "after" run.
